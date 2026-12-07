@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF8F5" id="metaThemeColor" />
+  <meta name="description" content="مسار تعليمي تفاعلي ذكي لتعلم علوم الفقه الإسلامي: فقه العبادات، المعاملات المالية، الأسرة والأحوال الشخصية، والجنايات والقضاء على منهج أهل السنة والجماعة." />
+  <title>علوم الفقه الإسلامي | Fiqh Sciences Studio</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css?v=1.0.1" />
+</head>
+<body>
+  <!-- Clean Curved Islamic Header: Main Logo + Settings Button Only -->
+  <header class="islamic-header">
+    <div class="container header-inner">
+      <a href="#overview" class="brand" data-jump="overview" aria-label="الرئيسية - علوم الفقه الإسلامي">
+        <img src="./icons/header-logo.png?v=1.0.1" alt="علوم الفقه الإسلامي" class="brand-banner-logo" width="640" height="178" />
+        <h1 class="sr-only">علوم الفقه الإسلامي</h1>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="header-gold-btn settings-trigger" id="openSettingsBtn" aria-label="الإعدادات ودليل الاستخدام والمصادر" title="الإعدادات ودليل الاستخدام">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main" id="appMain">
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-box">
+      <div class="spinner"></div>
+      <p>جارٍ تحميل المادة العلمية لعلوم الفقه الإسلامي...</p>
+    </div>
+
+    <!-- VIEW 1: Overview & Educational Learning Path -->
+    <section id="view-overview" class="view-section active" hidden>
+      <div class="hero-card">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">✦ مسار تعليمي وتطبيقي — منهج أهل السنة والجماعة</span>
+          <h2>مسارك التعليمي في علوم الفقه الإسلامي</h2>
+          <p class="hero-desc">
+            تعلّم الفقه الإسلامي بالدليل والتطبيق العملي خطوة بخطوة: أتقن الأبواب الأربعة الكبرى، وميّز بين الفقه وأصوله والأحكام التكليفية، وتدرّب على محاكي الفتوى وحاسبات الزكاة والمواريث الإرشادية.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-gold" id="startLearningPathBtn">📖 ابدأ بالأركان الأربعة</button>
+            <button type="button" class="btn btn-glass" data-jump="case-lab">⚖️ جرّب محاكي المسائل</button>
+            <button type="button" class="btn btn-glass" id="openGuideQuickBtn">❓ كيف أستخدم البرنامج؟</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+
+      <!-- 4-Step Guided Learning Path Cards -->
+      <div class="section-head">
+        <h3>خطوات المسار التعليمي</h3>
+        <p>اتبع الخطوات بالترتيب أو انتقل مباشرة للوحدة التي تريد التدرّب عليها.</p>
+      </div>
+      <div class="modules-grid">
+        <button type="button" class="module-card tint-emerald" id="stepCardPillars">
+          <span class="step-badge">الخطوة ١</span>
+          <span class="module-emoji">🕌</span>
+          <h4>تعلّم الأركان الأربعة</h4>
+          <p>استوعب فقه العبادات والمعاملات والأسرة والجنايات والقضاء بأدلتها وشروط صحتها.</p>
+        </button>
+        <button type="button" class="module-card tint-gold" data-jump="case-lab">
+          <span class="step-badge">الخطوة ٢</span>
+          <span class="module-emoji">⚖️</span>
+          <h4>تدرّب في محاكي الفتوى</h4>
+          <p>طبّق القواعد على ٦ نوازل ومسائل واقعية وافحص الشروط للوصول إلى الحكم المعلل.</p>
+        </button>
+        <button type="button" class="module-card tint-plum" data-jump="explorer">
+          <span class="step-badge">الخطوة ٣</span>
+          <span class="module-emoji">🔎</span>
+          <h4>استكشف الأدلة والخلاف</h4>
+          <p>قارن بين مواطن الاتفاق والخلاف وأسبابه وجرّب شجرة التكييف الفقهي التفاعلية.</p>
+        </button>
+        <button type="button" class="module-card tint-sky" data-jump="tools">
+          <span class="step-badge">الخطوة ٤</span>
+          <span class="module-emoji">🧮</span>
+          <h4>الحاسبات وقوائم التحقق</h4>
+          <p>استخدم حاسبة الزكاة ومرشد المواريث وقوائم شروط الصحة التفاعلية للتطبيق العملي.</p>
+        </button>
+      </div>
+
+      <!-- 4 Pillars of Fiqh -->
+      <div class="section-head" id="pillarsSection">
+        <h3>الأركان الأربعة لعلوم الفقه الإسلامي</h3>
+        <p>اضغط على أي ركن لاستعراض دروسه المحرّرة وشروطه وأدلته من الكتاب والسنة وأمهات الكتب.</p>
+      </div>
+
+      <div class="pillars-grid" id="pillarsGrid"></div>
+      <div class="pillar-detail-panel" id="pillarDetailPanel"></div>
+
+      <!-- Methodological Distinction Section -->
+      <div class="section-head" id="methodologySection">
+        <h3>التأصيل المنهجي: الفقه وأصوله والأحكام الشرعية</h3>
+        <p>تمييزٌ ضروري بين الفقه العملي وأصول الفقه، وبين الأحكام التكليفية الخمسة والأحكام الوضعية.</p>
+      </div>
+      <div id="methodologicalFoundationContainer"></div>
+    </section>
+
+    <!-- VIEW 2: Interactive Case & Ruling Simulator -->
+    <section id="view-case-lab" class="view-section" hidden>
+      <div class="section-head">
+        <h3>محاكي المسائل والفتوى التطبيقية</h3>
+        <p>اختر إحدى المسائل التطبيقية أدناه، ثم حدّد الحكم الشرعي المتوقع وافحص الشروط والضوابط خطوة بخطوة لتطّلع على الدليل والتوجيه الفقهي.</p>
+      </div>
+
+      <div class="edu-disclaimer">
+        <span class="disclaimer-icon" aria-hidden="true">ℹ️</span>
+        <div>
+          <strong>تنبيه منهجي وتعليمي:</strong> هذا المحاكي مصمم للتدريب على التفكير الفقهي وفهم الأدلة والضوابط، ولا يُغني في النوازل الفردية أو الخصومات القضائية عن استفتاء العلماء المختصين.
+        </div>
+      </div>
+
+      <div class="case-selector-bar" id="labCaseSelector"></div>
+      <div class="lab-workspace" id="labWorkspace"></div>
+    </section>
+
+    <!-- VIEW 3: Evidence & Juristic Difference Explorer + Decision Tree -->
+    <section id="view-explorer" class="view-section" hidden>
+      <div class="section-head">
+        <h3>مستكشف الأدلة ومواطن الخلاف وشجرة الحكم</h3>
+        <p>تعرّف على مواطن الاتفاق والخلاف بين الفقهاء وأسباب اختلافهم، أو استخدم شجرة التكييف التفاعلية لتصنيف الأحكام التكليفية والوضعية.</p>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-explorer-mode="comparisons">مواطن الاتفاق والخلاف</button>
+        <button type="button" class="subtab-btn" data-explorer-mode="tree">شجرة التكييف الفقهي</button>
+      </div>
+
+      <div id="explorerComparisonsPane">
+        <div class="filter-chips" id="comparisonFilters"></div>
+        <div class="comparisons-stack" id="comparisonsList"></div>
+      </div>
+
+      <div id="explorerTreePane" hidden>
+        <div class="decision-tree-card" id="decisionTreeContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Guided Educational Calculators & Checklists -->
+    <section id="view-tools" class="view-section" hidden>
+      <div class="section-head">
+        <h3>الحاسبات الإرشادية وقوائم التحقق الفقهية</h3>
+        <p>أدوات تعليمية تفاعلية لتطبيق أحكام الزكاة والمواريث ومراجعة شروط صحة العبادات والعقود.</p>
+      </div>
+
+      <div class="edu-disclaimer">
+        <span class="disclaimer-icon" aria-hidden="true">⚠️</span>
+        <div>
+          <strong>إخلاء مسؤولية تعليمي:</strong> الحاسبات والأدوات التالية إرشادية وتقريبية لأغراض التعلّم والتدريب فقط، ولا تُغني عن استشارة أهل العلم المختصين أو المحاكم الشرعية في القضايا المالية والمواريث الفعلية.
+        </div>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-tools-mode="zakah">🪙 حاسبة الزكاة الإرشادية</button>
+        <button type="button" class="subtab-btn" data-tools-mode="mawarith">📜 مرشد الفرائض والمواريث</button>
+        <button type="button" class="subtab-btn" data-tools-mode="checklists">✅ قوائم شروط الصحة</button>
+      </div>
+
+      <div id="toolsZakahPane"></div>
+      <div id="toolsMawarithPane" hidden></div>
+      <div id="toolsChecklistsPane" hidden></div>
+    </section>
+
+    <!-- VIEW 5: Interactive Quizzes & Flashcards -->
+    <section id="view-practice" class="view-section" hidden>
+      <div class="section-head">
+        <h3>الاختبارات التطبيقية وبطاقات المراجعة</h3>
+        <p>اختبر استيعابك للأحكام والشروط والضوابط الفقهية، وراجع القواعد ببطاقات تفاعلية تُحفظ نتائجها محلياً على جهازك.</p>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-practice-mode="quiz">اختبار التكييف الفقهي</button>
+        <button type="button" class="subtab-btn" data-practice-mode="flashcards">بطاقات المراجعة السريعة</button>
+      </div>
+
+      <div id="practiceQuizPane"></div>
+      <div id="practiceFlashcardsPane" hidden></div>
+    </section>
+
+    <!-- VIEW 6: Authoritative References -->
+    <section id="view-references" class="view-section" hidden>
+      <div class="section-head">
+        <h3>المصادر والمراجع المعتمدة</h3>
+        <p>أمهات كتب الفقه عند أهل السنة والجماعة والمجامع الفقهية المعتمدة التي بُني عليها منهج التطبيق.</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="search" id="refSearchInput" class="search-input" placeholder="ابحث باسم الكتاب أو المؤلف أو التصنيف..." aria-label="البحث في المراجع" />
+      </div>
+      <div class="references-grid" id="referencesGrid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <p>علوم الفقه الإسلامي (<code>fiqh-sciences-studio</code>) — ضمن سلسلة التطبيقات الإسلامية لمؤسسة <strong>anubisland</strong></p>
+      <p class="footer-note">يعمل دون إنترنت (PWA) • التقدم محفوظ محلياً في متصفحك • منهج أهل السنة والجماعة</p>
+    </div>
+  </footer>
+
+  <!-- Bottom Islamic Navigation Bar -->
+  <nav class="islamic-nav" aria-label="التنقل الرئيسي">
+    <div class="islamic-nav-inner" role="tablist">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-view="overview">
+        <span class="tab-icon">🕌</span>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="case-lab">
+        <span class="tab-icon">⚖️</span>
+        <span>المحاكي</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="explorer">
+        <span class="tab-icon">🔎</span>
+        <span>الخلاف</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="tools">
+        <span class="tab-icon">🧮</span>
+        <span>الأدوات</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="practice">
+        <span class="tab-icon">🏆</span>
+        <span>تدرّب</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="references">
+        <span class="tab-icon">📚</span>
+        <span>المصادر</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Settings, User Guide & Documentation Modal -->
+  <div id="settingsModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="settingsModalTitle">⚙️ الإعدادات ودليل الاستخدام والمصادر</h3>
+          <p>دليلك للتعلّم، وتوثيق المنهج والمصادر، وتخصيص مظهر التطبيق.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeSettingsBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="subtab-btn active" data-settings-tab="guide">📖 دليل الاستخدام</button>
+        <button type="button" class="subtab-btn" data-settings-tab="sources">📚 المصادر والمنهج</button>
+        <button type="button" class="subtab-btn" data-settings-tab="prefs">🎨 التفضيلات والتقدم</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: User Guide -->
+        <div id="settingsPaneGuide">
+          <div class="guide-intro">
+            <strong>ما فكرة هذا البرنامج؟</strong>
+            <p>
+              هذا التطبيق <strong>مسار تعليمي وتطبيقي</strong> لفهم علوم الفقه الإسلامي على منهج أهل السنة والجماعة (على غرار تطبيقي <em>علوم القرآن</em> و<em>علوم الحديث النبوي</em>). يجمع بين التأصيل الموثق، ومحاكاة المسائل الواقعية، واستكشاف أسباب الخلاف، والحاسبات الإرشادية.
+            </p>
+          </div>
+          <ol class="guide-steps">
+            <li>
+              <strong>الخطوة ١ — تعلّم الأركان الأربعة والتأصيل المنهجي (🕌 الرئيسية):</strong>
+              استعرض فقه العبادات والمعاملات والأسرة والجنايات والقضاء، وميّز بين الفقه وأصوله والأحكام التكليفية والوضعية.
+            </li>
+            <li>
+              <strong>الخطوة ٢ — تدرّب في محاكي المسائل والفتوى (⚖️ المحاكي):</strong>
+              اقرأ النازلة، اختر الحكم الشرعي المتوقع، ثم افحص الشروط والضوابط خطوة بخطوة لتطّلع على الدليل والتوجيه الفقهي.
+            </li>
+            <li>
+              <strong>الخطوة ٣ — استكشف الأدلة ومواطن الخلاف (🔎 الخلاف):</strong>
+              قارن بين مواطن الاتفاق والخلاف وأسباب اختلاف الفقهاء، وجرّب <em>شجرة التكييف الفقهي</em> التفاعلية.
+            </li>
+            <li>
+              <strong>الخطوة ٤ — طبّق عبر الحاسبات وقوائم التحقق (🧮 الأدوات):</strong>
+              استخدم حاسبة الزكاة ومرشد المواريث وقوائم التحقق من شروط صحة الصلاة والبيع والنكاح للتدريب العملي.
+            </li>
+            <li>
+              <strong>الخطوة ٥ — اختبر فهمك وراجع بالبطاقات (🏆 تدرّب):</strong>
+              أجب عن أسئلة التكييف الفقهي، وثبّت القواعد ببطاقات المراجعة القابلة للقلب مع حفظ تقدمك محلياً.
+            </li>
+          </ol>
+        </div>
+
+        <!-- Tab 2: Sources & Methodology -->
+        <div id="settingsPaneSources" hidden>
+          <div class="guide-intro">
+            <strong>منهج التوثيق والمصادر المعتمدة</strong>
+            <p>
+              تم تحميل النصوص الأصلية من <strong>المكتبة الشاملة (shamela.ws)</strong> ومطابقة النصوص الحرفية المستشهد بها داخل الدروس بأرقام الصفحات (نتيجة المطابقة: <strong>13 / 13 نصاً حرفياً موثقاً</strong> من <em>الفقه الميسر في ضوء الكتاب والسنة</em>)، مع فهرسة 9 كتب رئيسة على الشاملة وتوثيق 12 مرجعاً معتمداً من كتب أهل السنة والجماعة والمجامع الفقهية.
+            </p>
+          </div>
+          <div id="settingsSourcesList" class="settings-sources-list"></div>
+        </div>
+
+        <!-- Tab 3: Preferences, Theme, PWA Install & Progress -->
+        <div id="settingsPanePrefs" hidden>
+          <div class="pref-card">
+            <div class="pref-row">
+              <div>
+                <strong>📊 تقدمك المحفوظ محلياً</strong>
+                <p id="settingsProgressSummary">التقدم الإجمالي: 0%</p>
+              </div>
+              <span class="citation-tag" id="settingsProgressPct" style="margin:0;">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="settingsProgressBar" style="width:0%;"></div>
+            </div>
+            <p class="pref-detail" id="settingsProgressDetail"></p>
+          </div>
+
+          <div class="pref-card">
+            <div class="pref-row">
+              <div>
+                <strong>🌙 المظهر (النهاري / الليلي)</strong>
+                <p>بدّل بين الخلفية الفاتحة الهادئة والوضع الليلي المريح للقراءة.</p>
+              </div>
+              <button type="button" class="btn btn-teal" id="themeToggleBtn">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">الوضع الليلي</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-card">
+            <div class="pref-row">
+              <div>
+                <strong>📱 تثبيت التطبيق على جهازك (PWA)</strong>
+                <p id="installStatusText">يمكنك تثبيت التطبيق للعمل دون إنترنت بأيقونته المستقلة على الشاشة الرئيسية.</p>
+              </div>
+              <button type="button" class="btn btn-gold" id="installPwaBtn" hidden>⬇ تثبيت الآن</button>
+            </div>
+          </div>
+
+          <div class="pref-card">
+            <div class="pref-row">
+              <div>
+                <strong>🔄 إعادة ضبط التقدم</strong>
+                <p>مسح حالات المحاكي المكتملة والاختبارات والبطاقات المحفوظة للبدء من جديد.</p>
+              </div>
+              <button type="button" class="btn btn-outline" id="resetAllProgressBtn">إعادة الضبط</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js?v=1.0.1" defer></script>
+</body>
+</html>
