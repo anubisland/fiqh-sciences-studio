@@ -329,10 +329,11 @@
     });
 
     const selected = d.pillars.find((p) => p.id === state.selectedPillarId) || d.pillars[0];
+    stopAllLessonAudio();
     $('#pillarDetailPanel').innerHTML = `
       <div class="pillar-detail-head">
         <div>
-          <span class="badge-soft">${escapeHtml(selected.shortTitle)}</span>
+          <span class="badge-soft">${escapeHtml(selected.shortTitle)} 🎧</span>
           <h3>${escapeHtml(selected.title)}</h3>
           <p>${escapeHtml(selected.summary)}</p>
         </div>
@@ -345,6 +346,21 @@
             <div class="lesson-head">
               <span class="lesson-num">الدرس ${i + 1}</span>
               <h4>${escapeHtml(lesson.title)}</h4>
+            </div>
+            <div class="lesson-audio-player" data-audio-src="./audio/${escapeHtml(lesson.id)}.mp3" aria-label="مشغل الصوت للدرس">
+              <div class="audio-player-head">
+                <span class="audio-player-title">🎧 استمع للدرس (بصوت شاكر)</span>
+                <button type="button" class="audio-speed-btn" title="سرعة القراءة">1x</button>
+              </div>
+              <div class="audio-controls-row">
+                <button type="button" class="audio-play-btn">▶ تشغيل</button>
+                <button type="button" class="audio-skip-btn" data-skip="-10" title="رجوع 10 ثوانٍ">↺ 10ث</button>
+                <button type="button" class="audio-skip-btn" data-skip="10" title="تقديم 10 ثوانٍ">10ث ↻</button>
+                <div class="audio-progress-wrap">
+                  <input type="range" class="audio-seek" min="0" max="100" value="0" step="0.1" aria-label="تقدم الصوت" />
+                  <span class="audio-time">00:00 / 00:00</span>
+                </div>
+              </div>
             </div>
             <p class="lesson-summary">${escapeHtml(lesson.summary)}</p>
             <ul class="lesson-points">
@@ -378,7 +394,109 @@
       </div>
     `;
 
+    bindLessonAudioPlayers($('#pillarDetailPanel'));
     renderMethodologicalFoundation();
+  }
+
+  // ---------- Inline Lesson Audio Players ----------
+  const AUDIO_RATES = [1, 1.15, 1.3, 0.85];
+  let activeAudioInstance = null;
+  let activeAudioResetBtn = null;
+
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function stopAllLessonAudio() {
+    if (activeAudioInstance) {
+      activeAudioInstance.pause();
+      activeAudioInstance = null;
+    }
+    if (activeAudioResetBtn) {
+      activeAudioResetBtn.textContent = '▶ تشغيل';
+      activeAudioResetBtn = null;
+    }
+  }
+
+  function bindLessonAudioPlayers(root) {
+    if (!root) return;
+    $$('.lesson-audio-player', root).forEach((box) => {
+      const src = box.dataset.audioSrc;
+      const playBtn = $('.audio-play-btn', box);
+      const speedBtn = $('.audio-speed-btn', box);
+      const seek = $('.audio-seek', box);
+      const timeEl = $('.audio-time', box);
+      let rateIdx = 0;
+      let audio = null;
+
+      const ensureAudio = () => {
+        if (audio) return audio;
+        audio = new Audio(src);
+        audio.preload = 'metadata';
+        audio.playbackRate = AUDIO_RATES[rateIdx];
+        const sync = () => {
+          const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+          const cur = audio.currentTime || 0;
+          timeEl.textContent = `${formatAudioTime(cur)} / ${formatAudioTime(dur)}`;
+          if (dur > 0) seek.value = String((cur / dur) * 100);
+        };
+        audio.addEventListener('loadedmetadata', sync);
+        audio.addEventListener('timeupdate', sync);
+        audio.addEventListener('ended', () => {
+          playBtn.textContent = '▶ تشغيل';
+          if (activeAudioInstance === audio) {
+            activeAudioInstance = null;
+            activeAudioResetBtn = null;
+          }
+        });
+        audio.addEventListener('error', () => {
+          playBtn.textContent = '⚠ غير متاح';
+        });
+        return audio;
+      };
+
+      playBtn.addEventListener('click', async () => {
+        const a = ensureAudio();
+        if (a.paused) {
+          if (activeAudioInstance && activeAudioInstance !== a) {
+            stopAllLessonAudio();
+          }
+          try {
+            await a.play();
+            playBtn.textContent = '⏸ إيقاف مؤقت';
+            activeAudioInstance = a;
+            activeAudioResetBtn = playBtn;
+          } catch (_) {}
+        } else {
+          a.pause();
+          playBtn.textContent = '▶ تشغيل';
+        }
+      });
+
+      $$('.audio-skip-btn', box).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const a = ensureAudio();
+          const delta = Number(btn.dataset.skip) || 0;
+          const dur = Number.isFinite(a.duration) ? a.duration : 0;
+          a.currentTime = Math.max(0, Math.min(dur || 9999, (a.currentTime || 0) + delta));
+        });
+      });
+
+      speedBtn.addEventListener('click', () => {
+        rateIdx = (rateIdx + 1) % AUDIO_RATES.length;
+        speedBtn.textContent = `${AUDIO_RATES[rateIdx]}x`;
+        if (audio) audio.playbackRate = AUDIO_RATES[rateIdx];
+      });
+
+      seek.addEventListener('input', () => {
+        const a = ensureAudio();
+        const dur = Number.isFinite(a.duration) ? a.duration : 0;
+        if (dur > 0) a.currentTime = (Number(seek.value) / 100) * dur;
+      });
+    });
   }
 
   function renderMethodologicalFoundation() {
