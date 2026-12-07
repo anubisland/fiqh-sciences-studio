@@ -1,10 +1,10 @@
-const CACHE_NAME = 'fiqh-sciences-studio-v1.0.1';
+const CACHE_NAME = 'fiqh-sciences-studio-v1.0.2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css?v=1.0.1',
-  './js/app.js?v=1.0.1',
+  './css/styles.css?v=1.0.2',
+  './js/app.js?v=1.0.2',
   './data/fiqh-sciences.json',
   './assets/pattern-header.svg',
   './assets/pattern-page.svg',

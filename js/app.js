@@ -414,7 +414,7 @@
           </table>
         </div>
 
-        <div class="method-card tint-gold">
+        <div class="method-card">
           <h4>٢. الأحكام التكليفية الخمسة</h4>
           <div class="rulings-grid">
             ${mf.taklifiRulings
@@ -431,18 +431,19 @@
           </div>
         </div>
 
-        <div class="method-card tint-plum">
+        <div class="method-card">
           <h4>٣. الأحكام الوضعية (الصحة والبطلان والشرط والسبب والمانع)</h4>
           <div class="wadi-grid">
             ${mf.wadiRulings
-              .map(
-                (w) => `
-              <div class="ruling-chip-card tone-emerald">
+              .map((w, wIdx) => {
+                const wTones = ['tone-emerald', 'tone-danger', 'tone-sky'];
+                return `
+              <div class="ruling-chip-card ${wTones[wIdx % wTones.length]}">
                 <strong>${escapeHtml(w.name)}</strong>
                 <p>${escapeHtml(w.summary)}</p>
               </div>
-            `
-              )
+            `;
+              })
               .join('')}
           </div>
         </div>
