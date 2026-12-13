@@ -37,8 +37,8 @@
   };
 
   // ---------- Helpers ----------
-  const $ = (sel) => document.querySelector(sel);
-  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const $ = (sel, ctx = document) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from((ctx || document).querySelectorAll(sel));
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -464,15 +464,28 @@
           if (activeAudioInstance && activeAudioInstance !== a) {
             stopAllLessonAudio();
           }
+          activeAudioInstance = a;
+          activeAudioResetBtn = playBtn;
           try {
             await a.play();
-            playBtn.textContent = '⏸ إيقاف مؤقت';
-            activeAudioInstance = a;
-            activeAudioResetBtn = playBtn;
-          } catch (_) {}
+            if (activeAudioInstance === a) {
+              playBtn.textContent = '⏸ إيقاف مؤقت';
+            } else {
+              a.pause();
+            }
+          } catch (_) {
+            if (activeAudioInstance === a) {
+              activeAudioInstance = null;
+              activeAudioResetBtn = null;
+            }
+          }
         } else {
           a.pause();
           playBtn.textContent = '▶ تشغيل';
+          if (activeAudioInstance === a) {
+            activeAudioInstance = null;
+            activeAudioResetBtn = null;
+          }
         }
       });
 
