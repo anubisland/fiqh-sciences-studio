@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fiqh-sciences-studio-v1.1.1';
+const CACHE_NAME = 'fiqh-sciences-studio-v1.1.2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -49,6 +49,10 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       })
-      .catch(() => caches.match(request))
+      .catch(() =>
+        caches.match(request).then(
+          (cached) => cached || (request.mode === 'navigate' ? caches.match('./index.html') : undefined)
+        )
+      )
   );
 });
