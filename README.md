@@ -50,3 +50,7 @@ fiqh-sciences-studio/
   python -m http.server 8080
   ```
   ثم افتح `http://localhost:8080`.
+
+## Hosting
+
+Also served at https://fiqh.elwazir.org/ (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (needs `cloudflared` access to `ssh.elwazir.org`). GitHub Pages keeps working unchanged; all paths are relative.
