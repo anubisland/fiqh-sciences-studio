@@ -11,7 +11,7 @@ name: Deploy to elwazir.org
 on:
   push:
     branches: [main]
-    paths-ignore: ['**/*.md', 'docs/**', 'LICENSE']
+    paths-ignore: ['*.md', 'docs/**', 'LICENSE']
   workflow_dispatch:
 
 concurrency:
@@ -23,12 +23,15 @@ permissions:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         if: hashFiles('**/package.json') != ''
         with:
           node-version: 20
@@ -37,6 +40,7 @@ jobs:
         run: |
           curl -fsSL -o /tmp/cloudflared.deb \
             https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64.deb
+          echo "a260a36f2ca67f64f71c8cdfda0e1c7a5c8bc32c6da0bb186f4a3e4481a11ac9  /tmp/cloudflared.deb" | sha256sum -c -
           sudo dpkg -i /tmp/cloudflared.deb
 
       - name: Configure SSH
@@ -69,6 +73,13 @@ jobs:
             || { echo "::error::Cloudflare Access service token secrets are empty"; exit 1; }
           bash scripts/deploy_elwazir.sh
 
+      - name: Check the live site
+        run: |
+          SLUG=$(grep -m1 -oE '^SLUG="?[a-z0-9-]+' scripts/deploy_elwazir.sh | sed -E 's/^SLUG="?//')
+          [ -n "$SLUG" ] || { echo "::error::could not read SLUG from scripts/deploy_elwazir.sh"; exit 1; }
+          curl -fsS --retry 3 --retry-delay 5 -o /dev/null "https://$SLUG.elwazir.org/"
+          echo "https://$SLUG.elwazir.org/ is live"
+
       - name: Remove deploy key
         if: always()
-        run: rm -f ~/.ssh/deploy_key
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/config ~/.ssh/known_hosts
